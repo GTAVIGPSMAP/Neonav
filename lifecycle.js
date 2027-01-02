@@ -13,7 +13,7 @@ export function deadReckon({along,total,speed,since,dt}){
   const k=since<20000?1:Math.max(0,1-(since-20000)/40000);
   return Math.min(total,along+speed*k*dt);
 }
-import {cleanStops} from './stops.js?v=150';
+import {cleanStops} from './stops.js?v=151';
 export const SESSION_TTL=2*36e5;
 export const makeSession=({dest,name,via=[],mode},now)=>({v:1,dest,name,via,mode,t:now});
 const point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90;

@@ -1,6 +1,6 @@
 // Budynki przygotowane wcześniej z danych GUGiK (scripts/budynki.py). Przeglądarka nigdy nie pyta Geoportalu.
-import {decodeTile,tilesAround} from '../tiles.js?v=150';
-import {getJson} from '../net.js?v=150';
+import {decodeTile,tilesAround} from '../tiles.js?v=151';
+import {getJson} from '../net.js?v=151';
 const DAY=864e5;
 export function geoportalProvider({base,cache,fetchJson=getJson}){
   // spis kafli: {v:1, wersja:'2026-12', kafle:{'17950':[10980,10981]}}; brak kafla = brak danych, bez zapytania

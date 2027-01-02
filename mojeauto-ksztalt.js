@@ -1,5 +1,5 @@
 // Bryła z obrysu: śledzi krawędź auta na zdjęciu i zamienia ją na krzywe nadwozia. Sama matematyka, bez ekranu i bez three.js.
-import {spline,sideFromWheels} from './mojeauto.js?v=150';
+import {spline,sideFromWheels} from './mojeauto.js?v=151';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),soft=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
 /** Wartość krzywej [[t,y]] w punkcie t, odcinkami prosto. */
 export const lerpAt=(p,t)=>{if(t<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(t<=p[i][0]){const a=p[i-1],b=p[i],d=b[0]-a[0];return d>0?a[1]+(b[1]-a[1])*(t-a[0])/d:b[1]}return p.at(-1)[1]};

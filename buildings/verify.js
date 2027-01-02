@@ -2,7 +2,7 @@
 //   verified_high   wysokość z danych, powyżej highFrom
 //   verified_low    wysokość z danych, niski
 //   unverified_flat brak potwierdzenia: niska, matowa, szara bryła bez okien
-import {CONFIG} from '../config.js?v=150';
+import {CONFIG} from '../config.js?v=151';
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return n>0&&n<400?n:0};
 const HOME=/^(house|detached|semidetached_house|bungalow|farm|cabin|terrace|residential|dormitory|yes|)$/; // mieszkalne albo bez rodzaju
 /** b: {tags, h, levels, measured, src, hsrc, type, area} → {mode, h, levels, windows, usedFallback, source, reason} */

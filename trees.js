@@ -1,6 +1,6 @@
 // Drzewa: liściaste i iglaste o nieregularnych koronach, tam gdzie są w OpenStreetMap, w parkach i lasach.
 import * as THREE from 'three';
-import {groupItems} from './grid.js?v=150';
+import {groupItems} from './grid.js?v=151';
 const hash=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v)};
 // Korona z kęp liści: małe karty zwrócone do kamery, rozłożone na powłokach brył. Brzeg jest postrzępiony, są prześwity,
 // a trójkątów jest kilka razy mniej niż w pełnej bryle. position = środek kępy, corner = przesunięcie rogu w metrach.

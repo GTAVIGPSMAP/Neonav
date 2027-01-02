@@ -1,6 +1,6 @@
 // Korki na jezdni w widoku 3D: kolorowe pasy na właściwym pasie ruchu, także na wiaduktach.
 import * as THREE from 'three';
-import {LEVEL,sample} from './jams.js?v=150';
+import {LEVEL,sample} from './jams.js?v=151';
 const D=Math.PI/180;
 export function makeJamRoad(){
   const mat=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.5,depthWrite:false,side:THREE.DoubleSide,fog:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6}),mesh=new THREE.Mesh(new THREE.BufferGeometry(),mat);

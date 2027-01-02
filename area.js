@@ -1,17 +1,17 @@
 // Dane jednej okolicy: ulice i miejsca z OSM + gotowa lista budynków, przycięte do tego, co miasto naprawdę rysuje.
 // Czyste funkcje: działają w wątku roboczym (area-worker.js), a gdy go nie ma, na głównym wątku.
-import {createCache} from './buildings/cache.js?v=150';
-import {createBuildings,sourceFromUrl} from './buildings/index.js?v=150';
-import {getJson} from './buildings/net.js?v=150';
-import {roofColours,roofKey} from './roofcolor.js?v=150';
-import {createRealTrees} from './realtrees.js?v=150';
-import {createRooftops} from './rooftops.js?v=150';
-import {createWidths} from './widths.js?v=150';
-import {createDetails} from './details.js?v=150';
-import {trackPoints} from './tory.js?v=150';
-import {createLockers} from './paczkomaty.js?v=150';
-import {createRegions,createPacks,packDb,crop as cropMap} from './regions.js?v=150';
-import {CONFIG} from './config.js?v=150';
+import {createCache} from './buildings/cache.js?v=151';
+import {createBuildings,sourceFromUrl} from './buildings/index.js?v=151';
+import {getJson} from './buildings/net.js?v=151';
+import {roofColours,roofKey} from './roofcolor.js?v=151';
+import {createRealTrees} from './realtrees.js?v=151';
+import {createRooftops} from './rooftops.js?v=151';
+import {createWidths} from './widths.js?v=151';
+import {createDetails} from './details.js?v=151';
+import {trackPoints} from './tory.js?v=151';
+import {createLockers} from './paczkomaty.js?v=151';
+import {createRegions,createPacks,packDb,crop as cropMap} from './regions.js?v=151';
+import {CONFIG} from './config.js?v=151';
 export const NEAR=620,FAR=1000,TALL=14,SKETCH=270;
 /** Blisko wszystko, dalej tylko wysokie sylwetki. Jeden kafel Overture ma kilka tysięcy budynków, a rysujemy kilkaset. */
 export function crop(buildings,[lon,lat]){
@@ -36,7 +36,7 @@ export function createAreaLoader({search='',cache=createCache({maxBytes:CONFIG.b
   const boxes=lockers===undefined?createLockers({base:CONFIG.services.lockers&&new URL(CONFIG.services.lockers,import.meta.url).href,getJson,cache}):lockers; // automaty paczkowe
   const volts=chargers===undefined?createLockers({base:CONFIG.services.chargers&&new URL(CONFIG.services.chargers,import.meta.url).href,getJson,cache,key:'prad2'}):chargers; // ładowarki
   // przystanki GZM (zadaszenie z rozkładu) i przystanki z zatoką rozpoznane na ortofotomapie
-  const lists=new Map(),near2=async(file,o,r=620)=>{if(!lists.has(file))lists.set(file,fetchJson1(new URL('./dane/'+file+'?v=150',import.meta.url).href).catch(()=>{setTimeout(()=>lists.delete(file),6e4);return []}));const k=Math.cos(o[1]*Math.PI/180)*111320;return (await lists.get(file)).filter(q=>Math.hypot((q[0]-o[0])*k,(q[1]-o[1])*110574)<r)};
+  const lists=new Map(),near2=async(file,o,r=620)=>{if(!lists.has(file))lists.set(file,fetchJson1(new URL('./dane/'+file+'?v=151',import.meta.url).href).catch(()=>{setTimeout(()=>lists.delete(file),6e4);return []}));const k=Math.cos(o[1]*Math.PI/180)*111320;return (await lists.get(file)).filter(q=>Math.hypot((q[0]-o[0])*k,(q[1]-o[1])*110574)<r)};
   const within=(p,ms,v)=>Promise.race([p.catch(()=>v),new Promise(f=>setTimeout(()=>f(v),ms))]);
   /** Szkic: ulice i domy tuż przy aucie, bez czekania na dachy, drzewa i drobiazgi. null, gdy nie mamy tu własnych danych. */
   async function sketch(origin){
@@ -52,7 +52,7 @@ export function createAreaLoader({search='',cache=createCache({maxBytes:CONFIG.b
     const t0=Date.now(),times={},clock=(k,p)=>{Promise.resolve(p).then(()=>{times[k]=Date.now()-t0},()=>{times[k]=-1});return p};
     // dodatki nie zależą od ulic, więc pobierają się od razu, równolegle z nimi
     const extra=(job,ms,v)=>job?within(job(),ms,v):v;
-    const woodJob=clock('drzewa',extra(wood&&(()=>wood(origin)),quick?900:4000,null)),smallJob=clock('detale',extra(small&&(()=>small(origin)),quick?700:3000,[])),boxJob=extra(boxes&&(()=>boxes.near(origin,420)),quick?700:3000,null),voltJob=extra(volts&&(()=>volts.near(origin,400)),quick?700:3000,null),ironJob=clock('tory',extra(iron&&(()=>iron(origin,600)),quick?700:3000,[]));
+    const woodJob=clock('drzewa',extra(wood&&(()=>wood(origin)),quick?900:4000,null)),smallJob=clock('detale',extra(small&&(()=>small(origin)),quick?700:3000,[])),boxJob=extra(boxes&&(()=>boxes.near(origin,420)),quick?700:3000,null),voltJob=extra(volts&&(()=>volts.near(origin,400)),quick?700:3000,null),calmJob=regions?.points?extra(()=>regions.points([origin],NEAR).then(l=>(l||[]).filter(e=>e.type==='node'&&e.tags?.traffic_calming&&Math.hypot((e.lon-origin[0])*Math.cos(origin[1]*Math.PI/180)*111320,(e.lat-origin[1])*110574)<NEAR)),quick?700:3000,[]):[],ironJob=clock('tory',extra(iron&&(()=>iron(origin,600)),quick?700:3000,[]));
     buildings.warm(origin);if(tops&&roofs)tops(origin,[]).catch(()=>{});
     // kolejność: własne kafle (także z paczki bez internetu), a publiczny Overpass wyłącznie w wersji testowej
     let own=null;try{own=await clock('ulice',regions?.area(origin))}catch(e){if(!overpass)throw e}
@@ -83,6 +83,6 @@ export function createAreaLoader({search='',cache=createCache({maxBytes:CONFIG.b
     }
     real=await shapes;
     if(only)return {fresh:from==='sieć'}; // samo zapełnienie cache
-    return {elements:near.length?slimElements(elements):elements,prepared:{halts:stops?await near2('przystanki-gzm.json',origin):[],bays:stops?await near2('zatoczki.json',origin):[],details:await smallJob,tracks:await ironJob,lockers:await boxJob,chargers:await voltJob,trees:await woodJob,buildings:near,far,complete:r.complete,used:r.used},state:{...buildings.state,times,roadsMissing:missing,count:near.length,osmFrom:from,roofs:note,late,real,widths:wideN,tall:near.filter(b=>b.h>0||b.levels>0).length,measured:near.filter(b=>b.measured).length}};
+    return {elements:near.length?slimElements(elements):elements,prepared:{halts:stops?await near2('przystanki-gzm.json',origin):[],bays:stops?await near2('zatoczki.json',origin):[],details:await smallJob,tracks:await ironJob,lockers:await boxJob,chargers:await voltJob,calm:await calmJob,trees:await woodJob,buildings:near,far,complete:r.complete,used:r.used},state:{...buildings.state,times,roadsMissing:missing,count:near.length,osmFrom:from,roofs:note,late,real,widths:wideN,tall:near.filter(b=>b.h>0||b.levels>0).length,measured:near.filter(b=>b.measured).length}};
   };
 }

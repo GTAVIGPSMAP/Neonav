@@ -1,5 +1,5 @@
 // Udostępnianie auta linkiem. W linku są tylko ustawienia wyglądu; tablica, zdjęcia, kształt ze zdjęć i wgrane pliki nigdy tam nie trafiają. Bez serwera.
-import {cleanOwn} from './mojeauto.js?v=150';
+import {cleanOwn} from './mojeauto.js?v=151';
 const KEY='auto=',MAX=900;
 const pack=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),open=s=>new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 /** Auto bez niczego prywatnego. Przy wgranym modelu zostaje nadwozie z kreatora w tych samych kolorach. */

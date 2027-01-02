@@ -1,5 +1,5 @@
 // Lektor: treść i moment komunikatów. Bez DOM i mapy; wszystko pochodzi z danych trasy, niczego nie dopowiadamy.
-import {lanesOf} from './drive-ui.js?v=150';
+import {lanesOf} from './drive-ui.js?v=151';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ORD=['','pierwszym','drugim','trzecim','czwartym','piątym','szóstym','siódmym','ósmym'];
 /** „300 metrów”, „półtora kilometra”, „5 kilometrów” */

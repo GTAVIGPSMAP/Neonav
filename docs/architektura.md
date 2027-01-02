@@ -706,3 +706,6 @@ Kod to ponad 140 plików. Gdy jeden nie dojdzie, przeglądarka nie uruchamia ża
 - Zapis przejazdu dopisuje co ok. 15 s tylko nowe odczyty (`slicePart`), zamiast przepisywać trzy całe przejazdy. Na nagraniu obraz stawał równo co 16 s na 0,3–0,8 s, czyli dokładnie w rytmie zapisu. Porządki i przeniesienie starej listy są po jeździe.
 - Podmiana okolicy: cienie powstają od pierwszej klatki, a losowość okien i drzew liczy się w stałej skali (`KA`), więc nie zmienia się razem ze środkiem okolicy.
 - „Czysta szyba” (pion): limit i prędkość po prawej, karta manewru w lewym dolnym rogu, pod autem.
+
+## Progi zwalniające w 3D (v151)
+`progi.js`. Miejsce i rodzaj z OpenStreetMap (`traffic_calming`: 56 009 węzłów w Polsce, te same kafle `punkty`, z których biorą się ostrzeżenia), wymiary typowe: bump 0,9 m, hump 3,7 m, table 6 m, cushion 2 m na pas. Materiał z `surface`; gdy go brak: krótki próg z gumy żółto-czarnej, długi i płytowy z kostki. Na płycie z przejściem pasy leżą na wierzchu. Pomijamy wyniesione całe skrzyżowania, bo mapa nie opisuje ich kształtu.

@@ -1,5 +1,5 @@
 // Pierwsze uruchomienie: trzy krótkie kroki przed mapą. Zwraca {token, truck, home}. Nic nie wysyła i nic nie jest obowiązkowe poza kluczem mapy w wersji testowej.
-import {icon} from './icons.js?v=150';
+import {icon} from './icons.js?v=151';
 export const validToken=t=>/^pk\.[\w-]{20,}\.[\w-]{10,}$/.test(String(t||'').trim());
 /** Które kroki pokazać. */
 export const stepsFor=({seen,token})=>[...(seen?[]:['hello']),...(token?[]:['token']),...(seen?[]:['place','ready'])];

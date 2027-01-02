@@ -1,6 +1,6 @@
 // Pomniki, fontanny, place zabaw, ławki i inne małe obiekty z OpenStreetMap: kafle gałęzi polska-detale (scripts/detale.py).
 // Miejsce i rodzaj są z mapy. Kształt jest typowy dla rodzaju, bo mapa nie zna wyglądu konkretnego pomnika.
-import {colourOf} from './barwy.js?v=150';
+import {colourOf} from './barwy.js?v=151';
 const TAU=Math.PI*2;
 // at: punkty obiektu, z których wystarczy jeden w pobliżu (te same kafle mają też tory, patrz tory.js)
 export function createDetails({base,fetchJson,cache=null,version='',name='detale',at=o=>[[o[1],o[2]]]}){

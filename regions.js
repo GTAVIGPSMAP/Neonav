@@ -1,7 +1,7 @@
 // Własne kafle OpenStreetMap (scripts/osm_kafle.py) zamiast publicznego Overpassa, oraz paczki regionów do jazdy bez internetu.
 //   manifest.json: {v:1, wersja, bbox:[...], z:{okolica:14,punkty:11}, okolica:{x:[y...]}, punkty:{x:[y...]}, regiony:[{id,nazwa,bbox,bajty}]}
 //   okolica/<z>/<x>/<y>.json i punkty/...: {e:[[typ,id,tagi,[lon,lat]|[[lon,lat]...]]]}
-import {tilesAround,tileOf} from './buildings/tiles.js?v=150';
+import {tilesAround,tileOf} from './buildings/tiles.js?v=151';
 const DAY=864e5;
 export const unpackTile=j=>(j?.e||[]).map(([t,id,tags,g])=>{
   if(t==='e')return {type:'relation',id,tags,members:g.map(([role,lon,lat])=>({type:'node',role,lon,lat}))};
