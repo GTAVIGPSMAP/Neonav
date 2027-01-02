@@ -1,5 +1,5 @@
 // Radar: strzałka auta ze stożkiem widzenia i kolory małej mapy dla dnia i nocy.
-import {CONFIG} from './config.js?v=152';
+import {CONFIG} from './config.js?v=153';
 export function radarMarker(){
   const el=document.createElement('div');el.className='me';
   el.innerHTML='<svg viewBox="-40 -40 80 80" width="80" height="80" aria-hidden="true">'

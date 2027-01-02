@@ -1,8 +1,8 @@
 // Nawierzchnia: atlas asfaltu i shadery jezdni, farby, znaków i odblasków. Bez świateł three.js i bez śledzenia promieni:
 // jeden wspólny zestaw uniformów, w asfalcie dwa odczyty tekstury na piksel.
 import * as THREE from 'three';
-import {HAZE,LAMPS} from './facade.js?v=152';
-import {MAT,MATS} from './materials.js?v=152';
+import {HAZE,LAMPS} from './facade.js?v=153';
+import {MAT,MATS} from './materials.js?v=153';
 let shared=null;
 /** Kafel 256×256, bez widocznych krawędzi. R: ziarno kruszywa, G: spękania i łaty, B: plamy (zużycie, kałuże). */
 export function asphaltAtlas(){

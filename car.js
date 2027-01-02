@@ -1,7 +1,7 @@
 // Auto gracza: autorska bryła sportowego sedana (bez wzorowania na konkretnej marce).
 // Przód to -z, jednostki: metry. Geometria jest scalana według materiału, więc całe auto to ok. 20 rysowań.
 import * as THREE from 'three';
-import {lightShow,flowStrips} from './swiatla.js?v=152';
+import {lightShow,flowStrips} from './swiatla.js?v=153';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /** Gładka krzywa przez punkty [[z,wartość]...] (monotoniczna, bez przestrzeleń). */
 export function curve(points){

@@ -1,6 +1,6 @@
 // Tor jazdy: jedna gładka linia środkiem pasa, po której jedzie auto i po której rysujemy trasę. Czysta logika.
 // Załamania z mapy zamieniamy na łuki, jakie da się przejechać; kierunek auta wynika z położenia przedniej i tylnej osi.
-import {shiftPath} from './lanes.js?v=152';
+import {shiftPath} from './lanes.js?v=153';
 const wrap=a=>((a%360)+540)%360-180;
 /** Początek siatki stały co `step`, żeby po przeliczeniu te same miejsca wypadały w tych samych punktach. */
 export const gridFrom=(at,back,step=4)=>Math.max(0,Math.floor((at-back)/step)*step);

@@ -2,3 +2,6 @@
 __pycache__/
 /q[0-9].png
 /f60.png
+dist/
+node_modules/
+package-lock.json

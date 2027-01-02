@@ -2,8 +2,8 @@
 // Każda ściana ma trzy sekcje: parter, piętra, zwieńczenie; do tego warstwy dachów i witryna.
 // Kanały: R jasność (albedo i zapieczone cienie), G maska ściany, B maska szyby, reszta = stolarka i detale,
 // A = emisja okna (firanki i światło w środku). Z masek shader bierze szorstkość: szyba gładka, tynk matowy.
-import {SUN} from './sun.js?v=152';
-import {MATS,MAT} from './materials.js?v=152';
+import {SUN} from './sun.js?v=153';
+import {MATS,MAT} from './materials.js?v=153';
 import * as THREE from 'three';
 const W=512,H=128,BAYS=4,PX=W/BAYS;      // układ rysowania
 const TW=768,TH=256;                     // rozmiar warstwy w pikselach

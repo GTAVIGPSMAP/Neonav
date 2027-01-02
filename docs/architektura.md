@@ -714,3 +714,7 @@ Kod to ponad 140 plików. Gdy jeden nie dojdzie, przeglądarka nie uruchamia ża
 - Kamera unosi się tylko, gdy dom naprawdę leży na linii wzroku do auta (±1,3 m), najwyżej o 16°, a z poprawką przed skrzyżowaniem razem o 21° (wcześniej do 40° + 13° i wystarczył dom 5 m obok). Ścianę po drodze odsłania `cutAway` (`sun.js`, `setCut` w `city.js`). Materiał z otworem jest osobny i włączany tylko na ten czas, bo `discard` spowalnia rysowanie na telefonie.
 - `createBumpRide` (`progi.js`): koła idą po profilu progu, przód przed tyłem, nadwozie dobuja na sprężynie. Jazda próbna zwalnia przed progiem do ok. 23 km/h.
 - Trasy alternatywne znikają z mapy po starcie (`drawRoute` w `start`).
+
+## Ochrona kodu
+- `LICENSE.md`: wszelkie prawa zastrzeżone. `build.mjs` robi z repozytorium katalog `dist/`: kod sklejony i skrócony (ok. 22 pliki zamiast 145), bez testów, skryptów i dokumentacji; pod obcym adresem aplikacja się nie uruchamia (`HOSTS`, własną domenę trzeba dopisać przed włączeniem).
+- Kolejność przenosin: 1) publiczne repo `neonav-dane` z gałęziami danych i ich workflow, 2) adres danych w `config.js`, 3) Cloudflare Pages z `npm run build`, 4) nowy adres na listach `ORIGINS` serwerów i w ograniczeniach tokenu Mapbox, 5) test na telefonie, 6) dopiero wtedy repo Neonav prywatne (GitHub Pages na darmowym planie wtedy znika).

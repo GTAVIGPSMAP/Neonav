@@ -1,5 +1,5 @@
 // Tablica odjazdów w kamerze: celujesz w przystanek, widzisz najbliższe kursy.
-import {aim} from './transit.js?v=152';
+import {aim} from './transit.js?v=153';
 const SIGN={0:'TRAM',1:'METRO',2:'KOLEJ',3:'BUS'};
 export const whenText=(at,now)=>{const m=Math.floor((at-now)/6e4);return m<1?'teraz':m<60?m+' min':new Date(at).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})};
 export const lateText=d=>d.delay===null?'':Math.abs(d.delay)<60?'na czas':Math.round(Math.abs(d.delay)/60)+(d.delay>0?' min później':' min wcześniej');

@@ -18,7 +18,7 @@ export function reason(e){
 }
 /** photos: canvasy z różnych stron (1 do 6). Zwraca ArrayBuffer z plikiem GLB. say(tekst) mówi, co się dzieje. */
 export async function photosToGlb(photos,{say=()=>{},alive=()=>true,token=''}={}){
-  const {cutCar}=await import('./mojeauto-maska.js?v=152'),blobs=[];
+  const {cutCar}=await import('./mojeauto-maska.js?v=153'),blobs=[];
   for(const [i,p] of photos.slice(0,MOST).entries()){say(`Wycinam auto z tła, zdjęcie ${i+1} z ${Math.min(MOST,photos.length)}…`);blobs.push(await cutout(p,await cutCar(p)));if(!alive())return null}
   let app;try{
     say('Łączę się z serwerem…');const {Client,handle_file}=await import('./vendor/gradio-2.9.0/client.js');app=await Client.connect(SPACE,{events:['data','status'],...(token&&{token})});

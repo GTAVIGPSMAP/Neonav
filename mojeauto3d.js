@@ -1,9 +1,9 @@
 // Moje auto w three.js: zdjęcie tyłu rzucone na karoserię, własny model GLB i pliki z pamięci telefonu. Dane liczy mojeauto.js.
 import * as THREE from 'three';
-import {makeCar,carRig,shadowTexture,glowTexture,makeBeam} from './car.js?v=152';
-import {flowing,lightShow} from './swiatla.js?v=152';
-import {makeRide,makeWheel,plateTexture} from './rides3d.js?v=152';
-import {ownSpec,ownStore,findWheels,glbError,GLB_RAW} from './mojeauto.js?v=152';
+import {makeCar,carRig,shadowTexture,glowTexture,makeBeam} from './car.js?v=153';
+import {flowing,lightShow} from './swiatla.js?v=153';
+import {makeRide,makeWheel,plateTexture} from './rides3d.js?v=153';
+import {ownSpec,ownStore,findWheels,glbError,GLB_RAW} from './mojeauto.js?v=153';
 
 /* ---------- zdjęcie na tylnych ścianach ---------- */
 /** Dokleja do materiałów karoserii próbkowanie zdjęć: tył, bok (drugi jest odbiciem) i przód, każde tylko na powierzchniach zwróconych w jego stronę, miękko na brzegach.
@@ -152,7 +152,7 @@ export function makeOwn(own,again){
 const stock=new Map();
 function fetchStock(id,again){
   const have=stock.get(id);if(have&&!(have.failed&&Date.now()-have.failed>30000))return;const q={};stock.set(id,q);
-  fetch(`./assets/auta/${id}.glb?v=152`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>readGlb(b)).then(g=>{q.scene=g;again?.()}).catch(e=>{q.failed=Date.now();console.warn('[garaż] model',e)});
+  fetch(`./assets/auta/${id}.glb?v=153`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>readGlb(b)).then(g=>{q.scene=g;again?.()}).catch(e=>{q.failed=Date.now();console.warn('[garaż] model',e)});
 }
 /** Kabina ciężarówki z assets/auta: przód w z=0, ziemia w y=0. Zwraca null, dopóki pliku nie ma; wtedy jedzie kabina rysowana w kodzie. */
 export function cabModel(id,paint,again){

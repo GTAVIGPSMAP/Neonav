@@ -1,6 +1,6 @@
 // Wstęga trasy: półprzezroczysta, z obrysem, poświatą i strzałkami płynącymi w kierunku jazdy.
 import * as THREE from 'three';
-import {RAMP} from './drive-ui.js?v=152';
+import {RAMP} from './drive-ui.js?v=153';
 export function makeRibbon(){
   const material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
     uniforms:{phase:{value:0},start:{value:0},color:{value:new THREE.Color('#ff3d9e')},edge:{value:new THREE.Color('#ffd1ea')},ramp:{value:RAMP.slice(1).map(r=>new THREE.Color(r[1]))},at:{value:RAMP.slice(1).map(r=>r[0])}},

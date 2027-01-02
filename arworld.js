@@ -1,5 +1,5 @@
 // Co stoi wokół pieszego: jezdnie, chodniki, przejścia, ściany i nazwane miejsca z danych OSM. Czysta logika dla AR (metry: x wschód, z południe).
-import {local,wrap} from './arpath.js?v=152';
+import {local,wrap} from './arpath.js?v=153';
 const FOOT=/^(footway|path|pedestrian|steps|cycleway|track|bridleway|corridor|platform)$/,OUT=/^(service|proposed|construction|raceway|elevator)$/,HALF={motorway:7,trunk:6.5,primary:4.5,secondary:4,tertiary:3.5,residential:3,unclassified:3,living_street:2.6};
 const D=Math.PI/180,num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return Number.isFinite(n)?n:0};
 export function halfWidth(t){const w=num(t.width),l=num(t.lanes);return w>2&&w<40?w/2:l?Math.min(12,l*3.1/2+.3):HALF[String(t.highway).replace('_link','')]||3}

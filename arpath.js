@@ -1,5 +1,5 @@
 // Strzałki w kamerze: gdzie na ziemi leży droga i w którą stronę patrzy telefon. Czysta logika, bez DOM i three.js.
-import {pointAt} from './motion.js?v=152';
+import {pointAt} from './motion.js?v=153';
 const D=Math.PI/180,KY=D*6378137,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const wrap=a=>((a%360)+540)%360-180;
 /** Metry względem miejsca, w którym stoi pieszy: x na wschód, z na południe. */

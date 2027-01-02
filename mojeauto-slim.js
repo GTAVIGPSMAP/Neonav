@@ -1,7 +1,7 @@
 // Odchudzanie dokładnego modelu auta (do kilku milionów trójkątów) do wersji na telefon. Wszystko dzieje się na urządzeniu, plik nigdzie nie idzie.
 // Kolejność: wspólny układ → podział na koła i resztę → łączenie po materiale → upraszczanie z jednym wspólnym błędem → mniejsze obrazki → nowy plik GLB.
 import * as THREE from 'three';
-import {islands,wheelOf,findWheels,paintOf} from './mojeauto.js?v=152';
+import {islands,wheelOf,findWheels,paintOf} from './mojeauto.js?v=153';
 export const SLIM_TRIS=150000;
 const rest=()=>new Promise(r=>setTimeout(r)); // oddech dla ekranu między krokami
 

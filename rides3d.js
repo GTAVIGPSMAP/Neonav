@@ -1,10 +1,10 @@
 // Modele z garażu: jeden budowniczy, wiele nadwozi. Wszystkie bryły i marki są wymyślone na potrzeby tej aplikacji.
 // Przód to -z, metry. Kształt opisują krzywe wzdłuż auta (szerokość, maska, linia okien, próg, dach), reszta to detale nakładane na te powierzchnie.
 import * as THREE from 'three';
-import {curve,sheet,merge,at,glowTexture,shadowTexture,makeBeam,carRig} from './car.js?v=152';
-import {lightShow,flowStrips} from './swiatla.js?v=152';
-import {fitSpec,dress} from './mojeauto.js?v=152';
-import {reshape} from './mojeauto-ksztalt.js?v=152';
+import {curve,sheet,merge,at,glowTexture,shadowTexture,makeBeam,carRig} from './car.js?v=153';
+import {lightShow,flowStrips} from './swiatla.js?v=153';
+import {fitSpec,dress} from './mojeauto.js?v=153';
+import {reshape} from './mojeauto-ksztalt.js?v=153';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),box=(w,h,d,x,y,z,rx=0,ry=0,rz=0)=>at(new THREE.BoxGeometry(w,h,d),x,y,z,rx,ry,rz),pair=f=>[f(1),f(-1)];
 const cyl=(r1,r2,h,n,x,y,z,rx=0,ry=0,rz=0)=>at(new THREE.CylinderGeometry(r1,r2,h,n),x,y,z,rx,ry,rz);
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]};

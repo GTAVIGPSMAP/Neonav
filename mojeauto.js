@@ -108,7 +108,7 @@ export function findModels(query,limit=6){
 }
 export const years=m=>m.to?`${m.from}–${m.to}`:`od ${m.from}`;
 
-import {cleanShape} from './mojeauto-ksztalt.js?v=152';
+import {cleanShape} from './mojeauto-ksztalt.js?v=153';
 /* ---------- zapis ---------- */
 export const WHEELS=[['twin5','Podwójne ramiona'],['five','Pięć ramion'],['multi','Wieloramienne'],['y10','Ramiona Y'],['aero','Pełne, aero'],['steel','Stalowe']];
 export const RIMS=[['Srebrne','#8b9197'],['Grafitowe','#4a4e53'],['Czarne','#17181a'],['Białe','#d9dbdc'],['Miedziane','#8a6242']];

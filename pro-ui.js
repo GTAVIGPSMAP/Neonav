@@ -1,6 +1,6 @@
 // Karta PRO: pokazuje różnicę i nic nie blokuje. Nie otwiera się sama ani w czasie jazdy.
-import {icon} from './icons.js?v=152';
-import {compare} from './features.js?v=152';
+import {icon} from './icons.js?v=153';
+import {compare} from './features.js?v=153';
 export function initPro({ent,release,billing,products=[],driving,say,packs}){
   const el=document.createElement('div');el.id='pro';el.hidden=true;document.body.append(el);
   const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};

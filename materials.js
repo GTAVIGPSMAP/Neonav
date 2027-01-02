@@ -2,14 +2,14 @@
 // assets/materialy.jpg: na warstwę dwa kafle 512×512 obok siebie: jasność i wysokość. Z wysokości liczymy tu nachylenie powierzchni.
 // Wynik: R jasność (128 = bez zmiany), G i B nachylenie, A wysokość. Kolor zawsze pochodzi z danych, nie ze zdjęcia materiału.
 import * as THREE from 'three';
-import {COUNT,N,readLayer} from './matpack.js?v=152';
+import {COUNT,N,readLayer} from './matpack.js?v=153';
 export const MAT={tynk:0,tynk2:1,cegla:2,cegla2:3,beton:4,dach:5,asfalt:6,asfalt2:7,bruk:8,trawa:9};
 const neutral=()=>{const t=new THREE.DataArrayTexture(new Uint8Array([128,128,128,128]),1,1,1);t.needsUpdate=true;return t};
 /** Wspólne uniformy wszystkich miast; do czasu wczytania pliku faktura jest obojętna. */
 export const materialUniforms={mats:{value:neutral()},matsOn:{value:0}};
 const inWorker=url=>new Promise((ok,no)=>{
   if(typeof Worker==='undefined'||typeof OffscreenCanvas==='undefined')return no(Error('brak wątku'));
-  const w=new Worker(new URL('./materials-worker.js?v=152',import.meta.url),{type:'module'}),t=setTimeout(()=>end(no,Error('za długo')),20000),end=(f,v)=>{clearTimeout(t);w.terminate();f(v)};
+  const w=new Worker(new URL('./materials-worker.js?v=153',import.meta.url),{type:'module'}),t=setTimeout(()=>end(no,Error('za długo')),20000),end=(f,v)=>{clearTimeout(t);w.terminate();f(v)};
   w.onmessage=({data})=>data.error?end(no,Error(data.error)):end(ok,data.data);w.onerror=e=>{e.preventDefault?.();end(no,Error('wątek'))};w.postMessage({url});
 });
 async function here(url){ // starsza przeglądarka: po jednej warstwie na klatkę
