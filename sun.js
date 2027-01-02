@@ -17,8 +17,12 @@ export function sunPower(l,el){
 }
 export const SIZE=190,MAP=1536; // bok kwadratu z cieniami w metrach i w pikselach
 /** Uniformy dokładane do wspólnego zestawu mgły, więc zna je każdy materiał miasta. */
-export const sunUniforms=()=>({sunMap:{value:null},sunM:{value:new THREE.Matrix4()},sunDirW:{value:new THREE.Vector3(-.45,.75,.48).normalize()},sunK:{value:0},sunTone:{value:new THREE.Color('#fff')},carBox:{value:new THREE.Vector4(0,0,0,0)},carAt:{value:new THREE.Vector4(0,0,0,-1)}});
-export const SUN=`uniform highp sampler2D sunMap;uniform mat4 sunM;uniform vec3 sunDirW;uniform float sunK;uniform vec3 sunTone;uniform vec4 carBox;uniform vec4 carAt;
+export const sunUniforms=()=>({sunMap:{value:null},sunM:{value:new THREE.Matrix4()},sunDirW:{value:new THREE.Vector3(-.45,.75,.48).normalize()},sunK:{value:0},sunTone:{value:new THREE.Color('#fff')},carBox:{value:new THREE.Vector4(0,0,0,0)},carAt:{value:new THREE.Vector4(0,0,0,-1)},cutEye:{value:new THREE.Vector4(0,0,0,0)},cutCar:{value:new THREE.Vector3()}});
+export const SUN=`uniform highp sampler2D sunMap;uniform mat4 sunM;uniform vec3 sunDirW;uniform float sunK;uniform vec3 sunTone;uniform vec4 carBox;uniform vec4 carAt;uniform vec4 cutEye;uniform vec3 cutCar;
+  // ściana między kamerą a autem: miękki otwór wokół linii wzroku, nigdy nisko przy ziemi. cutEye.w: siła 0–1
+  bool cutAway(vec3 p,vec2 px){
+    if(cutEye.w<.02||p.y<cutCar.y+1.1)return false;vec3 a=cutCar+vec3(0.0,.9,0.0)-cutEye.xyz,b=p-cutEye.xyz;float l=length(a),t=dot(a,b)/(l*l);if(t>1.0-3.0/l)return false;t=max(t,0.0);
+    float r=2.2+18.0*t*(1.0-t),k=(1.0-smoothstep(r*.72,r,length(b-a*t)))*cutEye.w;return fract(52.9829189*fract(dot(floor(px),vec2(.06711056,.00583715))))<k;}
   // cień auta kierowcy liczony wprost z dwóch brył: nadwozia i kabiny, więc jedzie płynnie z autem
   float carShade(vec3 p){
     if(carBox.x<.1)return 1.0;vec2 r=p.xz-carAt.xy;if(dot(r,r)>900.0)return 1.0;

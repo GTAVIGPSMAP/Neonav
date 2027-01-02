@@ -709,3 +709,8 @@ Kod to ponad 140 plików. Gdy jeden nie dojdzie, przeglądarka nie uruchamia ża
 
 ## Progi zwalniające w 3D (v151)
 `progi.js`. Miejsce i rodzaj z OpenStreetMap (`traffic_calming`: 56 009 węzłów w Polsce, te same kafle `punkty`, z których biorą się ostrzeżenia), wymiary typowe: bump 0,9 m, hump 3,7 m, table 6 m, cushion 2 m na pas. Materiał z `surface`; gdy go brak: krótki próg z gumy żółto-czarnej, długi i płytowy z kostki. Na płycie z przejściem pasy leżą na wierzchu. Pomijamy wyniesione całe skrzyżowania, bo mapa nie opisuje ich kształtu.
+
+## Kamera przy domach i przejazd przez próg (v152)
+- Kamera unosi się tylko, gdy dom naprawdę leży na linii wzroku do auta (±1,3 m), najwyżej o 16°, a z poprawką przed skrzyżowaniem razem o 21° (wcześniej do 40° + 13° i wystarczył dom 5 m obok). Ścianę po drodze odsłania `cutAway` (`sun.js`, `setCut` w `city.js`). Materiał z otworem jest osobny i włączany tylko na ten czas, bo `discard` spowalnia rysowanie na telefonie.
+- `createBumpRide` (`progi.js`): koła idą po profilu progu, przód przed tyłem, nadwozie dobuja na sprężynie. Jazda próbna zwalnia przed progiem do ok. 23 km/h.
+- Trasy alternatywne znikają z mapy po starcie (`drawRoute` w `start`).

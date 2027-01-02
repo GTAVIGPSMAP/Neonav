@@ -1,5 +1,5 @@
 // Spina rdzeń (core/ → lib/) z mapą: licznik z limitem.
-import {createCounter} from './hud.js?v=151';
+import {createCounter} from './hud.js?v=152';
 import {createSpeedometer,limitAt} from './lib/drive/speed.js';
 import {speedLimitsFromLegs} from './lib/adapters/mapbox.js';
 import {limitFromOsm} from './lib/adapters/osm.js';

@@ -2,7 +2,7 @@
 // Własne bryły o typowych wymiarach, bez znaków i wzorów producentów. Przód to -z, jednostki: metry.
 // Rodzaj pojazdu podaje rozkład (scripts/ztm.py, vehicles_ext GZM), a napis na tablicy to linia i kierunek kursu.
 import * as THREE from 'three';
-import {shadowTexture,makeBeam,carEnv} from './car.js?v=151';
+import {shadowTexture,makeBeam,carEnv} from './car.js?v=152';
 
 /* ---------- wymiary ---------- */
 // s: człony [długość, osie, drzwi po prawej, opcje]; gap: przegub między członami

@@ -1,6 +1,6 @@
 // Prowadzenie po pasach: które pasy pokazać, skąd je wziąć i kiedy o nich powiedzieć. Czysta logika, bez DOM i mapy.
 import {project} from './lib/geo.js';
-import {laneText} from './voice.js?v=151';
+import {laneText} from './voice.js?v=152';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),good=l=>l.some(x=>x.active)?l.map(x=>!!x.active):l.map(x=>!!x.valid);
 /** Skrzyżowania, przez które tylko przejeżdżamy, ale nie każdym pasem: [{at, lanes}] w metrach trasy. */
 export function passSpots(steps,coords,cum){

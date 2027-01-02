@@ -1,7 +1,7 @@
 // Niebo i horyzont: gradient, miękkie chmury i trzy warstwy mgły, w których teren znika bez ostrej krawędzi.
 // Jeden czworokąt na cały ekran, bez tekstur; pod horyzontem rysuje tylko cienki pas mgły.
 import * as THREE from 'three';
-import {sunVector,sunPower} from './sun.js?v=151';
+import {sunVector,sunPower} from './sun.js?v=152';
 export function makeSky(){
   const u={inv:{value:new THREE.Matrix4()},eye:{value:new THREE.Vector3()},low:{value:new THREE.Color('#cfdbe8')},mid:{value:new THREE.Color('#8fb4dc')},top:{value:new THREE.Color('#5c92d0')},sun:{value:new THREE.Color('#fff')},cover:{value:.3},sunDir:{value:new THREE.Vector3(0,1,0)},sunK:{value:0},night:{value:0},time:{value:0},detail:{value:1},drift:{value:new THREE.Vector2()}};
   const m=new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,depthTest:true,

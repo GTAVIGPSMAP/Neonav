@@ -2,8 +2,8 @@
 // Każda ściana ma trzy sekcje: parter, piętra, zwieńczenie; do tego warstwy dachów i witryna.
 // Kanały: R jasność (albedo i zapieczone cienie), G maska ściany, B maska szyby, reszta = stolarka i detale,
 // A = emisja okna (firanki i światło w środku). Z masek shader bierze szorstkość: szyba gładka, tynk matowy.
-import {SUN} from './sun.js?v=151';
-import {MATS,MAT} from './materials.js?v=151';
+import {SUN} from './sun.js?v=152';
+import {MATS,MAT} from './materials.js?v=152';
 import * as THREE from 'three';
 const W=512,H=128,BAYS=4,PX=W/BAYS;      // układ rysowania
 const TW=768,TH=256;                     // rozmiar warstwy w pikselach
@@ -182,10 +182,11 @@ export const GROW=`uniform vec4 seenAt;
 `;
 export const LAMPS=6; // ile latarni naraz oświetla ściany
 let shared=null;
-export function facadeMaterial(haze){
+/** cut: odmiana z otworem na auto. Osobna, bo samo „discard” w shaderze wyłącza na telefonie odrzucanie zasłoniętych ścian. */
+export function facadeMaterial(haze,cut=null){
   shared||=draw(); // jedna tekstura na całe działanie aplikacji
   return new THREE.ShaderMaterial({side:THREE.DoubleSide,
-    uniforms:{...haze,atlas:{value:shared},ambient:{value:new THREE.Color('#ffffff')},sunColor:{value:new THREE.Color('#ffffff')},sunDir:{value:new THREE.Vector3(-.45,.75,.48).normalize()},
+    uniforms:cut?cut.uniforms:{...haze,atlas:{value:shared},ambient:{value:new THREE.Color('#ffffff')},sunColor:{value:new THREE.Color('#ffffff')},sunDir:{value:new THREE.Vector3(-.45,.75,.48).normalize()},
       sky:{value:new THREE.Color('#a9c4dd')},night:{value:0},eye:{value:new THREE.Vector3(0,6,0)},
       lamps:{value:Array.from({length:LAMPS},()=>new THREE.Vector4(0,6.8,0,0))}},
     vertexShader:GROW+`varying float vGrow;attribute vec3 wall;attribute vec3 trim;attribute vec2 met;varying vec2 vMet;attribute vec4 info; // met: metry wzdłuż ściany i w górę; info: warstwa, ziarno, udział świateł, mnożnik
@@ -197,7 +198,7 @@ export function facadeMaterial(haze){
       float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
       float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
-      void main(){
+      void main(){${cut?'\n        if(cutAway(vP,gl_FragCoord.xy))discard;':''}
         float layer=floor(vInfo.x+.5);
         vec3 view=normalize(eye-vP),n=normalize(cross(dFdx(vP),dFdy(vP)));if(dot(n,view)<0.0)n=-n;
         float dist=distance(eye,vP),near=1.0-smoothstep(45.0,80.0,dist);

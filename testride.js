@@ -12,11 +12,12 @@ export function turnSpeed(step){
  * Nowa prędkość po dt sekundach. at: miejsce na trasie, cap(d): ile pozwala łuk, fixed: stała prędkość (rower, pieszo), truck: limit dla ciężarówki.
  * fallback: ograniczenie, gdy trasa go nie zna.
  */
-export function testStep(speed,dt,{at,limits=[],steps=[],total=1e9,cap=null,fixed=0,truck=null,fallback=50}){
+export function testStep(speed,dt,{at,limits=[],steps=[],total=1e9,cap=null,fixed=0,truck=null,fallback=50,bumps=[]}){
   const brake=1.9,allowed=d=>{if(fixed)return fixed;let v=limitAt(limits,d);if(!(v>0))v=fallback;if(truck)v=truck(v)||v;return Math.max(3,v/3.6-.6)};
   let goal=allowed(at);
   if(!fixed)for(let s=10;s<=320;s+=10)goal=Math.min(goal,Math.sqrt(allowed(at+s)**2+2*brake*s)); // niższe ograniczenie przed nami
   for(const q of steps){const s=q.at-at;if(s<-6)continue;if(s>320)break;if(s>=total-at-1)break;goal=Math.min(goal,Math.sqrt(Math.min(turnSpeed(q),fixed||99)**2+2*brake*Math.max(0,s-4)))}
+  for(const q of bumps){const s=q-at;if(s<-5)continue;if(s>200)break;goal=Math.min(goal,Math.sqrt(6.4**2+2*brake*Math.max(0,s-4)))} // próg: ok. 23 km/h
   if(cap)goal=Math.min(goal,Math.max(3,cap(at+1)));
   const up=fixed?2.2:speed<14?2.6:speed<25?1.9:1.3;
   return Math.max(0,speed+Math.max(-3.4*dt,Math.min(up*dt,goal-speed)));

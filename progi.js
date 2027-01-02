@@ -41,3 +41,17 @@ export function bumpShape(b,{half,lanes=2,zebra=false}){
 export function calmNodes(elements,extra=[]){
   const seen=new Set(),out=[];for(const e of [...elements,...extra]){if(e.type!=='node'||!e.tags||!RODZAJE_PROGU.has(e.tags.traffic_calming)||seen.has(e.id))continue;seen.add(e.id);out.push(e)}return out;
 }
+/** Wysokość jezdni z progami pod punktem. bumps: [{x,z,u,half,b}] w układzie okolicy. */
+export function groundAt(bumps,x,z){
+  let h=0;for(const q of bumps){const dx=x-q.x,dz=z-q.z;if(Math.abs(dx)+Math.abs(dz)>q.b.len+q.half*2)continue;const across=-dx*q.u[1]+dz*q.u[0];if(Math.abs(across)>q.half||q.b.side&&across*q.b.side<0)continue;h=Math.max(h,bumpHeight(q.b,dx*q.u[0]+dz*q.u[1]+q.b.len/2))}return h;
+}
+/** Przejazd auta przez próg: najpierw unosi się przód, potem tył, a nadwozie dobuja na zawieszeniu. → {y, pitch, sway}: metry i radiany; sway to sam ruch nadwozia względem kół. */
+export function createBumpRide({base=2.68,w=10.5,damp=.3}={}){
+  let pos=0,vel=0,last=0;const out={y:0,pitch:0,sway:0};
+  return {step({bumps=[],x=0,z=0,dir=[0,-1],dt}){
+    const a=base/2,f=bumps.length?groundAt(bumps,x+dir[0]*a,z+dir[1]*a):0,r=bumps.length?groundAt(bumps,x-dir[0]*a,z-dir[1]*a):0,goal=Math.atan2(f-r,base);
+    if(!f&&!r&&!last&&Math.abs(pos)<1e-5&&Math.abs(vel)<1e-4){pos=vel=0;out.y=out.pitch=out.sway=0;return out}
+    const n=Math.max(1,Math.ceil(dt/.008)),h=dt/n;for(let i=0;i<n;i++){const t=last+(goal-last)*(i+1)/n;vel+=(w*w*(t-pos)-2*damp*w*vel)*h;pos+=vel*h}
+    last=goal;out.y=(f+r)/2;out.pitch=goal;out.sway=Math.max(-.05,Math.min(.05,(pos-goal)*.9));return out;
+  }};
+}

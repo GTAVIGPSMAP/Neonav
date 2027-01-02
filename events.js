@@ -1,7 +1,7 @@
 // Zdarzenia na trasie w jednej liście: fotoradary, odcinkowe pomiary, wypadki, roboty, zamknięcia, przejazdy, progi, ostre zakręty, zgłoszenia.
 // Czysta logika: bez mapy i DOM. Każde zdarzenie: {id, kind, at, end, position, limit?, text?, source}
 import {project,distance} from './lib/geo.js';
-import {thin} from './drive-ui.js?v=151';
+import {thin} from './drive-ui.js?v=152';
 /** name: napis, say: lektor (null = bez głosu), lead: ile sekund wcześniej, min/max w metrach, bg/fg: kolory znacznika (ikona o tej samej nazwie jest w icons.js). */
 export const KINDS={
   ban:      {name:'Zakaz dla Twojego pojazdu',fg:'#fff',say:'Uwaga, zakaz dla Twojego pojazdu',lead:70,min:900,max:3000,bg:'#bb1e10',rank:10},

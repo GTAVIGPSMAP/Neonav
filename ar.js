@@ -2,9 +2,9 @@
 // Safari na iPhonie nie udostępnia stronom ARKit, więc wysokość telefonu przyjmujemy na sztywno (1,45 m), a kierunek bierzemy z czujników.
 // Obraz z kamery nie jest zapisywany ani wysyłany: trafia tylko do elementu <video>.
 import * as THREE from 'three';
-import {aheadPath,lookOf,createNorth,declination,fovOf,hintOf,wrap,kindOf,local} from './arpath.js?v=151';
-import {buildWorld,toSidewalk,crossingAhead,hidden,streetAlong,pickPlaces,createFold,createAnchor} from './arworld.js?v=151';
-import {initStops} from './arstops.js?v=151';
+import {aheadPath,lookOf,createNorth,declination,fovOf,hintOf,wrap,kindOf,local} from './arpath.js?v=152';
+import {buildWorld,toSidewalk,crossingAhead,hidden,streetAlong,pickPlaces,createFold,createAnchor} from './arworld.js?v=152';
+import {initStops} from './arstops.js?v=152';
 const D=Math.PI/180,EYE=1.45,GAP=1.9,SIZE=.66,COUNT=20;
 /** Płaska strzałka „w górę karty”: linia środkowa o stałej szerokości i grot na końcu. */
 function arrowShape(kind){

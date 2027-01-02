@@ -1,6 +1,6 @@
 // Dzielenie dużych siatek na kwadraty. Karta graficzna pomija te, których nie widać (za plecami i z boku); obraz się nie zmienia.
 import * as THREE from 'three';
-import {CELL,groupTriangles} from './grid.js?v=151';
+import {CELL,groupTriangles} from './grid.js?v=152';
 /** Siatka bez indeksu zamienia się w kilka, które dzielą te same bufory. Zwraca liczbę kawałków. */
 export function splitMesh(mesh,cell=CELL,least=2000){
   const g=mesh.geometry,p=g.attributes?.position;if(!p||g.index||p.count<least*3)return 1;

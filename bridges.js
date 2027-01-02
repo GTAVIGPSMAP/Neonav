@@ -1,6 +1,6 @@
 // Niweleta dróg: mosty i wiadukty nad terenem, płynne najazdy, drogi pod spodem zostają na ziemi. Czysta logika.
 // Układ [x wschód, z południe] w metrach. Dane nie podają wysokości mostu, więc wynika ona z layer i z tego, co jest pod spodem.
-import {clean,measure} from './roadgeom.js?v=151';
+import {clean,measure} from './roadgeom.js?v=152';
 export const CLEAR=6.2,LOW=2.4,RAMP=18,LONG=50; // LONG: łagodny najazd autostrady, skrajnia nad drogą na jeden poziom, most bez drogi pod spodem, długość najazdu = wysokość × RAMP
 export const isBridge=t=>!!(t?.bridge&&t.bridge!=='no')||t?.structure==='bridge';
 export const isTunnel=t=>!!(t?.tunnel&&t.tunnel!=='no');

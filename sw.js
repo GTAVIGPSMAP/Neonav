@@ -1,6 +1,6 @@
 // Powłoka aplikacji bez internetu. Strona zawsze najpierw z sieci (nigdy nie utknie na starej wersji), pliki z ?v= i vendor z pamięci.
 // Map, tras i danych nie zapisujemy: Mapbox tego zabrania, a resztą zarządza IndexedDB z terminem ważności.
-const NAME='powloka-151';
+const NAME='powloka-152';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('powloka-')&&n!==NAME).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

@@ -1,7 +1,7 @@
 // Ciężarówka gracza: autorska bryła bez wzorowania na marce. Ten sam interfejs co car.js: {group, update, setDetail, setPaint}.
 // Przód to -z, metry. body 'set' = ciągnik z naczepą (przegub), 'box' = podwozie ze skrzynią; wymiary z ustawień kierowcy.
 import * as THREE from 'three';
-import {at,merge,sheet,curve,glowTexture,makeBeam} from './car.js?v=151';
+import {at,merge,sheet,curve,glowTexture,makeBeam} from './car.js?v=152';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),box=(w,h,d,x,y,z,rx=0,ry=0,rz=0)=>at(new THREE.BoxGeometry(w,h,d),x,y,z,rx,ry,rz);
 /** Bryła o zadanym profilu bocznym [[z,y]...], szerokości w i sfazowanych krawędziach. */
 function profile(points,w,bevel){

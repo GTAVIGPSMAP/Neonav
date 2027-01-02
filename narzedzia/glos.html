@@ -17,7 +17,7 @@ button{min-height:56px;border:0;border-radius:16px;background:#d81b72;color:#fff
 <button id="try" class="alt">Posłuchaj próbki</button><button id="make">Nagraj wszystko</button></div>
 <progress max="1" value="0" hidden></progress><p id="out" role="status"></p><button id="save" hidden>Zapisz plik</button>
 </main><script type="module">
-import {phrases,encodeVoice} from '../glos.js?v=151';
+import {phrases,encodeVoice} from '../glos.js?v=152';
 const $=q=>document.querySelector(q),out=t=>$('#out').textContent=t,api='https://api.elevenlabs.io/v1/',list=phrases(),clips=new Map();let file=null,voiceOf='';
 const say=p=>p.replace(/^./,c=>c.toUpperCase())+'.';
 async function call(path,o={}){const r=await fetch(api+path,{...o,headers:{'xi-api-key':$('#key').value.trim(),...(o.body?{'Content-Type':'application/json'}:{})}});if(r.ok)return r;let m='';try{const d=(await r.json()).detail;m=d?.message||d||''}catch(e){}
